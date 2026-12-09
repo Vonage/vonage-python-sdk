@@ -13,7 +13,11 @@ from vonage_video import (
     Video,
 )
 from vonage_video.models.audio_connector import AudioTransportConfiguration
-from vonage_video.models.enums import AudioTransportEncoding, AudioTransportTransport
+from vonage_video.models.enums import (
+    AudioTransportEncoding,
+    AudioTransportTransport,
+    SubscriptionMode,
+)
 
 from testutils import build_response, get_mock_jwt_auth
 
@@ -45,6 +49,7 @@ def test_audio_connector_options_model():
             headers={'test_header': 'test_value'},
             audio_rate=AudioSampleRate.KHZ_16,
             bidirectional=True,
+            subscription_mode=SubscriptionMode.SELECTED,
         ),
     )
 
@@ -58,9 +63,22 @@ def test_audio_connector_options_model():
             'headers': {'test_header': 'test_value'},
             'audioRate': 16000,
             'bidirectional': True,
+            'subscriptionMode': 'selected',
         },
     }
     assert actual == expected
+
+
+@pytest.mark.parametrize('subscription_mode', ['selected', 'all', 'none'])
+def test_audio_connector_websocket_subscription_mode(subscription_mode):
+    websocket = AudioConnectorWebSocket(
+        uri='test_uri',
+        subscription_mode=subscription_mode,
+    )
+
+    actual = websocket.model_dump(by_alias=True, exclude_none=True)
+
+    assert actual['subscriptionMode'].value == subscription_mode
 
 
 def test_audio_connector_options_model_with_audio_transport():
@@ -80,6 +98,7 @@ def test_audio_connector_options_model_with_audio_transport():
                 receive_audio_field='audio',
                 static_fields={'foo': 'bar'},
             ),
+            subscription_mode=SubscriptionMode.ALL,
         ),
     )
 
@@ -93,6 +112,7 @@ def test_audio_connector_options_model_with_audio_transport():
             'headers': {'test_header': 'test_value'},
             'audioRate': 16000,
             'bidirectional': True,
+            'subscriptionMode': 'all',
             'audioTransport': {
                 'transport': 'json',
                 'encoding': 'base64',

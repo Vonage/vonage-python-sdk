@@ -32,6 +32,7 @@ from .enums import (
     OutputMode,
     P2pPreference,
     StreamMode,
+    SubscriptionMode,
     TokenRole,
     VideoResolution,
 )
@@ -84,6 +85,7 @@ __all__ = [
     "ExperienceComposerStatus",
     "OutputMode",
     "StreamMode",
+    "SubscriptionMode",
     "LayoutType",
     "ArchiveStatus",
     "ExperienceComposer",

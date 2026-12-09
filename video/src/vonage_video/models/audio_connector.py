@@ -5,6 +5,7 @@ from vonage_video.models.enums import (
     AudioSampleRate,
     AudioTransportEncoding,
     AudioTransportTransport,
+    SubscriptionMode,
 )
 
 
@@ -31,7 +32,6 @@ class AudioTransportConfiguration(BaseModel):
             raise ValueError("encoding must be specified when transport is JSON")
         return self
 
-
 class AudioConnectorWebSocket(BaseModel):
     """The audio connector websocket options.
 
@@ -42,6 +42,7 @@ class AudioConnectorWebSocket(BaseModel):
         audio_rate (AudioSampleRate): The audio sample rate in Hertz.
         bidirectional (bool): Whether the websocket is bidirectional.
         audio_transport (AudioTransportConfiguration): The audio transport configuration. Configures how audio is serialized on the WebSocket wire. By default, audio is sent as raw binary PCM 16-bit frames.
+        subscription_mode (SubscriptionMode): The subscription mode configuration. Configures how to subscribe to streams of the session.
     """
 
     uri: str
@@ -53,6 +54,9 @@ class AudioConnectorWebSocket(BaseModel):
     )
     audio_transport: Optional[AudioTransportConfiguration] = Field(
         None, serialization_alias='audioTransport'
+    )
+    subscription_mode: Optional[SubscriptionMode] = Field(
+        None, serialization_alias='subscriptionMode'
     )
 
     def model_dump(self, *args, **kwargs):

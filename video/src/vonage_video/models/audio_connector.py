@@ -32,6 +32,7 @@ class AudioTransportConfiguration(BaseModel):
             raise ValueError("encoding must be specified when transport is JSON")
         return self
 
+
 class AudioConnectorWebSocket(BaseModel):
     """The audio connector websocket options.
 

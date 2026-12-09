@@ -122,8 +122,8 @@ class ArchiveStatus(str, Enum):
     UPLOADED = 'uploaded'
     DELETED = 'deleted'
 
+
 class SubscriptionMode(str, Enum):
     NONE = 'none'
     SELECTED = 'selected'
     ALL = 'all'
-

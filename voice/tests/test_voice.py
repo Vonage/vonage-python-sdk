@@ -7,8 +7,8 @@ from responses.matchers import json_params_matcher
 from testutils import build_response, get_mock_jwt_auth
 from vonage_http_client.http_client import HttpClient
 from vonage_voice import (
-    AudioStreamOptions,
     AppUser,
+    AudioStreamOptions,
     CreateCallRequest,
     ListCallsFilter,
     Sip,

@@ -4,6 +4,7 @@ from pydantic import BaseModel, Field
 from vonage_utils.types import SipUri
 from vonage_voice.models.enums import Channel
 
+
 class AppUser(BaseModel):
     """Model for an app user.
 

@@ -4,7 +4,7 @@ from pydantic import BaseModel, Field, model_validator
 from vonage_utils.types import Dtmf
 
 from ..errors import VoiceError
-from .common import AdvancedMachineDetection, Phone, Sip, Vbc, Websocket
+from .common import AdvancedMachineDetection, AppUser, Phone, Sip, Vbc, Websocket
 from .enums import CallState, TtsLanguageCode
 from .ncco import Connect, Conversation, Input, Notify, Record, Stream, Talk
 

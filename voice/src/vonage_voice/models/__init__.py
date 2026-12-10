@@ -1,4 +1,4 @@
-from .common import AdvancedMachineDetection, Phone, Sip, Vbc, Websocket
+from .common import AdvancedMachineDetection, AppUser, Phone, Sip, Vbc, Websocket
 from .connect_endpoints import (
     AppEndpoint,
     OnAnswer,
@@ -47,6 +47,7 @@ from .webhooks import AnswerWebhook
 __all__ = [
     "AdvancedMachineDetection",
     "AppEndpoint",
+    "AppUser",
     "AudioStreamOptions",
     "AnswerWebhook",
     "CallInfo",

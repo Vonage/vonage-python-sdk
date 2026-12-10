@@ -61,7 +61,7 @@ class CreateCallRequest(BaseModel):
     ncco: list[Union[Record, Conversation, Connect, Input, Talk, Stream, Notify]] = None
     answer_url: list[str] = None
     answer_method: Optional[Literal['POST', 'GET']] = None
-    to: list[Union[ToPhone, Sip, Websocket, Vbc]]
+    to: list[Union[AppUser, ToPhone, Sip, Websocket, Vbc]]
     from_: Optional[Union[Phone, str]] = Field(None, serialization_alias='from')
     random_from_number: Optional[bool] = None
     event_url: Optional[list[str]] = None

@@ -5,6 +5,17 @@ from vonage_utils.types import SipUri
 from vonage_voice.models.enums import Channel
 
 
+class AppUser(BaseModel):
+    """Model for an app user.
+
+    Args:
+        user (str): The app username.
+    """
+
+    user: str
+    type: Channel = Channel.APP
+
+
 class Phone(BaseModel):
     """Model for a phone number.
 

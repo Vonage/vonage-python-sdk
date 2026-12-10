@@ -2,6 +2,7 @@ from enum import Enum
 
 
 class Channel(str, Enum):
+    APP = 'app'
     PHONE = 'phone'
     SIP = 'sip'
     WEBSOCKET = 'websocket'

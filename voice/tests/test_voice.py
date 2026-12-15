@@ -7,6 +7,7 @@ from responses.matchers import json_params_matcher
 from testutils import build_response, get_mock_jwt_auth
 from vonage_http_client.http_client import HttpClient
 from vonage_voice import (
+    AppUser,
     AudioStreamOptions,
     CreateCallRequest,
     ListCallsFilter,
@@ -127,6 +128,26 @@ def test_create_call_phone_shaken():
     assert body["to"][0]["number"] == "1234567890"
     assert body["to"][0]["dtmfAnswer"] == "1234"
     assert body["to"][0]["shaken"] == "shaken-token"
+    assert type(response) == CreateCallResponse
+
+
+@responses.activate
+def test_create_call_to_app_user():
+    build_response(
+        path, "POST", "https://api.nexmo.com/v1/calls", "create_call.json", 201
+    )
+    ncco = [Talk(text="Hello world")]
+    app_username = "app-username"
+    call = CreateCallRequest(
+        ncco=ncco,
+        to=[AppUser(user=app_username)],
+        from_={"number": "1234567890", "type": "phone"},
+    )
+    response = voice.create_call(call)
+
+    body = json.loads(voice.http_client.last_request.body)
+    assert body["to"][0]["type"] == "app"
+    assert body["to"][0]["user"] == app_username
     assert type(response) == CreateCallResponse
 
 

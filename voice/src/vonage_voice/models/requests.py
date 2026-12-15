@@ -4,7 +4,7 @@ from pydantic import BaseModel, Field, model_validator
 from vonage_utils.types import Dtmf
 
 from ..errors import VoiceError
-from .common import AdvancedMachineDetection, Phone, Sip, Vbc, Websocket
+from .common import AdvancedMachineDetection, AppUser, Phone, Sip, Vbc, Websocket
 from .enums import CallState, TtsLanguageCode
 from .ncco import Connect, Conversation, Input, Notify, Record, Stream, Talk
 
@@ -31,7 +31,7 @@ class CreateCallRequest(BaseModel):
         answer_url (Optional[list[str]]): The URL to fetch the NCCO from.
         answer_method (Optional[Literal['POST', 'GET']]): The HTTP method used to send
             event information to `answer_url`.
-        to (list[Union[ToPhone, Sip, Websocket, Vbc]]): The type of connection to call.
+        to (list[Union[AppUser, ToPhone, Sip, Websocket, Vbc]]): The type of connection to call.
         from_ (Optional[Union[Phone, str]]): The phone number or SIP URI to use when calling. Mutually exclusive with the `random_from_number` property.
         random_from_number (Optional[bool]): Whether to use a random number as the caller's
             phone number. The number will be selected from the list of the numbers assigned
@@ -61,7 +61,7 @@ class CreateCallRequest(BaseModel):
     ncco: list[Union[Record, Conversation, Connect, Input, Talk, Stream, Notify]] = None
     answer_url: list[str] = None
     answer_method: Optional[Literal['POST', 'GET']] = None
-    to: list[Union[ToPhone, Sip, Websocket, Vbc]]
+    to: list[Union[AppUser, ToPhone, Sip, Websocket, Vbc]]
     from_: Optional[Union[Phone, str]] = Field(None, serialization_alias='from')
     random_from_number: Optional[bool] = None
     event_url: Optional[list[str]] = None

@@ -1,3 +1,6 @@
+# 1.7.0
+- Adds support for setting an App User as an object in the `to` field of the `CreateCallRequest` model
+
 # 1.6.0
 - Adds support for the CPS tracking feature
 

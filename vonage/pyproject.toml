@@ -22,7 +22,7 @@ dependencies = [
   "vonage-verify>=2.2.0",
   "vonage-verify-legacy>=1.1.0",
   "vonage-video>=1.6.1",
-  "vonage-voice>=1.6.0",
+  "vonage-voice>=1.7.0",
 ]
 classifiers = [
   "Programming Language :: Python",

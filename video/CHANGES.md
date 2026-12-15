@@ -1,3 +1,6 @@
+# 1.6.2
+- Adds `subscription_mode` configuration to Audio Connector WebSocket connections.
+
 # 1.6.1
 - Fixes a bug with P2P preference setting when creating a video session.
 

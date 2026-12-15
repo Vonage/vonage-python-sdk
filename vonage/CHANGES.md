@@ -1,3 +1,6 @@
+# 4.11.0
+- Adds support for connecting to an App User when creating a call to the Voice API package
+
 # 4.10.0
 - Adds support for the `email` channel to the Messages API package
 - Adds support for the CPS tracking feature to the Voice API package
